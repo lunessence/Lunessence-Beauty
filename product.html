@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Lunessence Beauty</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="product.css">
+</head>
+<body>
+       <!-- Navbar -->
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <img src="logo.png" alt="Lunessence Beauty Logo">
+        </div>
+        <ul class="nav-menu">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="about.html" class="nav-link">About</a></li>
+            <li><a href="product.html" class="nav-link">Products</a></li>
+            <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+        
+        <!-- SEARCH BAR -->
+        <div class="navbar-search">
+            <div class="search-box">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="navbarSearch" class="search-input" placeholder="Search products...">
+                <button class="search-clear" id="clearNavbarSearch">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div class="cart-container">
+            <a href="cart.html" class="cart-link">
+                <div class="cart-icon">
+                    <img src="cart.png" alt="Shopping Cart" class="cart-img">
+                    <span class="cart-count">0</span>
+                </div>
+            </a>
+        </div>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</nav>
+
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Find the Right Skincare for You</h1>
+                <p>Browse cleansers, moisturizers, sunscreens, serums, and masks tailored to your needs.</p>
+                <a href="#products" class="cta-button">Explore Products</a>
+                
+            </div>
+            <div class="hero-image">
+                <img src="all products.png" alt="Luxury skincare products collection">
+            </div>
+        </div>
+    </section>
+
+    <!-- Wave Divider -->
+    <div class="wave-divider"></div>
+
+    <!-- Product Categories -->
+    <section id="products" class="products-section">
+        <div class="container">
+            <h2 class="section-title">All Products</h2>
+            <div class="category-grid">
+                <div class="category-card" data-category="sunscreen">
+                    <div class="card-icon"></div>
+                    <img src="sunscreen no bg.png" alt="Sunscreen Collection">
+                    <h3>Sunscreen</h3>
+                    <p>₱299</p>
+                    <a href="#sunscreen" class="see-more-btn">See more</a>
+                </div>
+                <div class="category-card" data-category="moisturizer">
+                    <div class="card-icon"></div>
+                    <img src="moisturizer nbg.png" alt="Moisturizer Collection">
+                    <h3>Moisturizer</h3>
+                    <p>₱249</p>
+                    <a href="#moisturizer" class="see-more-btn">See more</a>
+                </div>
+                <div class="category-card" data-category="cleanser">
+                    <div class="card-icon"></div>
+                    <img src="cleanser nbg.png" alt="Cleanser Collection">
+                    <h3>Cleanser</h3>
+                    <p>From ₱249</p>
+                    <a href="#cleanser" class="see-more-btn">See more</a>
+                </div>
+                <div class="category-card" data-category="serum">
+                    <div class="card-icon"></div>
+                    <img src="serum no bg.png" alt="Serum Collection">
+                    <h3>Serum</h3>
+                    <p>From ₱349</p>
+                    <a href="#serum" class="see-more-btn">See more</a>
+                </div>
+                <div class="category-card" data-category="mask">
+                    <div class="card-icon"></div>
+                    <img src="mask nbg.png" alt="Face Mask Collection">
+                    <h3>Face Mask</h3>
+                    <p>₱229</p>
+                    <a href="#mask" class="see-more-btn">See more</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Details -->
+    <section class="product-details">
+        <div class="container">
+            <!-- Cleanser -->
+            <div class="product-row left-image fade-in" id="cleanser" data-product-id="1">
+                <div class="product-image">
+                    <img src="CLEANSER.jpg" alt="Lunessence Facial Wash">
+                </div>
+                <div class="product-info">
+                    <span class="product-tag">Cleanser</span>
+                    <h2>Lunessence Facial Wash</h2>
+                    <h3 class="subtitle">Gentle Refresh for Radiant Skin</h3>
+                    <div class="price">₱249</div>
+                    <p class="description">Gentle cleanser that refreshes and hydrates skin without stripping natural oils. Perfect for daily use.</p>
+                    <div class="product-meta">
+                        <span>200ml</span>
+                        <span>Beauty Care</span>
+                    </div>
+                    <div class="quantity-selector">
+                        <button class="qty-btn decrement" data-action="decrement">-</button>
+                        <input type="number" class="qty-input" value="1" min="1" max="99">
+                        <button class="qty-btn increment" data-action="increment">+</button>
+                    </div>
+                    <button class="add-to-cart-btn" data-product-id="1">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Moisturizer -->
+            <div class="product-row right-image fade-in" id="moisturizer" data-product-id="2">
+                <div class="product-info">
+                    <span class="product-tag">Moisturizer</span>
+                    <h2>Lunessence Moisturizer</h2>
+                    <h3 class="subtitle">Deep Hydration with Ceramides</h3>
+                    <div class="price">₱249</div>
+                    <p class="description">Hydrating cream with ceramides for smooth, supple skin. Locks in moisture for 24 hours.</p>
+                    <div class="product-meta">
+                        <span>200ml</span>
+                        <span>Beauty Care</span>
+                    </div>
+                    <div class="quantity-selector">
+                        <button class="qty-btn decrement" data-action="decrement">-</button>
+                        <input type="number" class="qty-input" value="1" min="1" max="99">
+                        <button class="qty-btn increment" data-action="increment">+</button>
+                    </div>
+                    <button class="add-to-cart-btn" data-product-id="2">Add to Cart</button>
+                </div>
+                <div class="product-image">
+                    <img src="MOISTURIZER.jpg" alt="Lunessence Moisturizer">
+                </div>
+            </div>
+
+            <!-- Sunscreen -->
+            <div class="product-row left-image fade-in" id="sunscreen" data-product-id="3">
+                <div class="product-image">
+                    <img src="SUNSCREEN.jpg" alt="SunShield SPF50 Sunscreen">
+                </div>
+                <div class="product-info">
+                    <span class="product-tag">Sunscreen</span>
+                    <h2>SunShield SPF50 Sunscreen</h2>
+                    <h3 class="subtitle">Broad-Spectrum Protection</h3>
+                    <div class="price">₱299</div>
+                    <p class="description">Lightweight sunscreen with broad-spectrum protection. Non-greasy formula for daily use.</p>
+                    <div class="product-meta">
+                        <span>200ml</span>
+                        <span>Beauty Care</span>
+                    </div>
+                    <div class="quantity-selector">
+                        <button class="qty-btn decrement" data-action="decrement">-</button>
+                        <input type="number" class="qty-input" value="1" min="1" max="99">
+                        <button class="qty-btn increment" data-action="increment">+</button>
+                    </div>
+                    <button class="add-to-cart-btn" data-product-id="3">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Serum -->
+            <div class="product-row right-image fade-in" id="serum" data-product-id="4">
+                <div class="product-info">
+                    <span class="product-tag">Serum</span>
+                    <h2>Radiance Vitamin C Serum</h2>
+                    <h3 class="subtitle">Brightens & Evens Skin Tone</h3>
+                    <div class="price">₱349</div>
+                    <p class="description">Brightens skin and reduces dark spots with potent Vitamin C. Fast-absorbing formula.</p>
+                    <div class="product-meta">
+                        <span>30ml</span>
+                        <span>Beauty Care</span>
+                    </div>
+                    <div class="quantity-selector">
+                        <button class="qty-btn decrement" data-action="decrement">-</button>
+                        <input type="number" class="qty-input" value="1" min="1" max="99">
+                        <button class="qty-btn increment" data-action="increment">+</button>
+                    </div>
+                    <button class="add-to-cart-btn" data-product-id="4">Add to Cart</button>
+                </div>
+                <div class="product-image">
+                    <img src="SERUM.jpg" alt="Radiance Vitamin C Serum">
+                </div>
+            </div>
+
+            <!-- Mask -->
+            <div class="product-row left-image fade-in" id="mask" data-product-id="5">
+                <div class="product-image">
+                    <img src="MASK.jpg" alt="Lunessence Clay Mask">
+                </div>
+                <div class="product-info">
+                    <span class="product-tag">Mask</span>
+                    <h2>Lunessence Clay Mask</h2>
+                    <h3 class="subtitle">Deep Detox & Purify</h3>
+                    <div class="price">₱229</div>
+                    <p class="description">Detoxifying mask that removes impurities and unclogs pores. Leaves skin refreshed and glowing.</p>
+                    <div class="product-meta">
+                        <span>200ml</span>
+                        <span>Beauty Care</span>
+                    </div>
+                    <div class="quantity-selector">
+                        <button class="qty-btn decrement" data-action="decrement">-</button>
+                        <input type="number" class="qty-input" value="1" min="1" max="99">
+                        <button class="qty-btn increment" data-action="increment">+</button>
+                    </div>
+                    <button class="add-to-cart-btn" data-product-id="5">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Lunessence Beauty</h3>
+                    <p>Minimalist Luxury Skincare | Est. 2026</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="product.html">Products</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Get In Touch</h4>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>lunessencebeauty@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+63 998 434 2854</span>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <h4>Follow Us</h4>
+                    <a href="https://instagram.com/lunessencebeauty" target="_blank" rel="noopener" class="social-icon">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://facebook.com/lunessencebeauty" target="_blank" rel="noopener" class="social-icon">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Lunessence Beauty. All rights reserved. | Designed with love for skincare lovers</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="allscript.js"></script>
+</body>
+</html>

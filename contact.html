@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Lunessence Beauty</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="contact.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="logo.png" alt="Lunessence Beauty Logo">
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="product.html" class="nav-link">Products</a></li>
+                <li><a href="contact.html" class="nav-link active">Contact</a></li>
+            </ul>
+            
+            <!-- SEARCH BAR -->
+            <div class="navbar-search">
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="navbarSearch" class="search-input" placeholder="Search products...">
+                    <button class="search-clear" id="clearNavbarSearch">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="cart-container">
+                <a href="cart.html" class="cart-link">
+                    <div class="cart-icon">
+                        <img src="cart.png" alt="Shopping Cart" class="cart-img">
+                        <span class="cart-count">0</span>
+                    </div>
+                </a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-overlay">
+            <div class="hero-content">
+                <h1>Contact Us</h1>
+                <p>Have questions, concerns, or need assistance? We're here to help. Reach out to our team through the contact form, email, or phone, and we'll get back to you as soon as possible. Your satisfaction is our priority.</p>
+            </div>
+        </div>
+    </section>
+
+  <section class="contact-section">
+    <div class="container">
+        <div class="contact-container">
+            <!-- LEFT SIDE - Get In Touch -->
+            <div class="contact-info">
+                <h2>Get In Touch</h2>
+                <div class="contact-item">
+                    <a href="mailto:lunessencebeauty@gmail.com" class="contact-link">
+                        <img src="Letter.png" alt="Email" class="contact-icon">
+                        <div>
+                            <h3>Email</h3>
+                            <p>lunessencebeauty@gmail.com</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="contact-item">
+                    <a href="tel:+639984342854" class="contact-link">
+                        <img src="Call.png" alt="Phone" class="contact-icon">
+                        <div>
+                            <h3>Phone</h3>
+                            <p>+63 998 434 2854</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="contact-item">
+                    <a href="https://www.google.com/maps/search/?api=1&query=123+Skincare+Ave,+Cebu,+Philippines" target="_blank" class="contact-link">
+                        <img src="Place Marker.png" alt="Address" class="contact-icon">
+                        <div>
+                            <h3>Address</h3>
+                            <p>123 Skincare Ave, Cebu, Philippines</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="contact-item">
+                    <a href="https://instagram.com/lunessencebeauty" target="_blank" class="contact-link">
+                        <img src="Instagram.png" alt="Instagram" class="contact-icon">
+                        <div>
+                            <h3>Instagram</h3>
+                            <p>@lunessencebeauty</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="contact-item">
+                    <a href="https://facebook.com/lunessencebeauty" target="_blank" class="contact-link">
+                        <img src="Facebook.png" alt="Facebook" class="contact-icon">
+                        <div>
+                            <h3>Facebook</h3>
+                            <p>lunessencebeauty</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- RIGHT SIDE - Contact Form -->
+            <div class="contact-form-container">
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <input type="text" id="name" name="name" placeholder="Your Name" required>
+                        <span class="error-message" id="nameError"></span>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" placeholder="Your Email" required>
+                        <span class="error-message" id="emailError"></span>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" name="message" placeholder="Your Message" rows="6" required></textarea>
+                        <span class="error-message" id="messageError"></span>
+                    </div>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- TEAM SECTION - HIERARCHY STRUCTURE -->
+    <section class="team-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Meet Our Team</h2>
+            </div>
+            <div class="team-hierarchy">
+                <!-- CEO - Top Level -->
+                <div class="hierarchy-level top-level">
+                    <div class="team-card ceo-card">
+                        <div class="team-image">
+                            <img src="ceo.jpg" alt="Claire L. Sumile">
+                        </div>
+                        <div class="team-info">
+                            <h3>Claire L. Sumile</h3>
+                            <p class="team-role">Founder & CEO</p>
+                            <p>Leads the vision and direction of Lunessence Beauty, ensuring that our brand stays true to its mission of promoting healthy, glowing skin.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Connection Lines -->
+                <div class="hierarchy-lines">
+                    <div class="line left-line"></div>
+                    <div class="line right-line"></div>
+                </div>
+
+                <!-- Manager & Customer Service - Bottom Level -->
+                <div class="hierarchy-level bottom-level">
+                    <div class="team-card manager-card">
+                        <div class="team-image">
+                            <img src="manager.jpg" alt="Joseph Winston R. Abarri">
+                        </div>
+                        <div class="team-info">
+                            <h3>Joseph Winston R. Abarri</h3>
+                            <p class="team-role">Manager</p>
+                            <p>Oversees operations and ensures that every part of the business runs efficiently—from product launches to website improvements.</p>
+                        </div>
+                    </div>
+                    <div class="team-card staff-card">
+                        <div class="team-image">
+                            <img src="sales.jpg" alt="Althea A. Hugo">
+                        </div>
+                        <div class="team-info">
+                            <h3>Althea A. Hugo</h3>
+                            <p class="team-role">Customer Service Staff</p>
+                            <p>Provides support, answers inquiries, and ensures every customer has a positive and satisfying experience.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer" class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Lunessence Beauty</h3>
+                    <p>Minimalist Luxury Skincare | Est. 2026</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="product.html">Products</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Get In Touch</h4>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>lunessencebeauty@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+63 998 434 2854</span>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <h4>Follow Us</h4>
+                    <a href="https://instagram.com/lunessencebeauty" target="_blank" rel="noopener" class="social-icon">
+                        <i class="fab fa-instagram"></i></a><a href="https://facebook.com/lunessencebeauty" target="_blank" rel="noopener" class="social-icon">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Lunessence Beauty. All rights reserved. | Designed with love for skincare lovers</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="allscript.js"></script>
+</body>
+</html>

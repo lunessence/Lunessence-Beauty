@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - Lunessence Beauty</title>
+    <link rel="stylesheet" href="cart.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="logo.png" alt="Lunessence Beauty Logo">
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="product.html" class="nav-link">Products</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+    
+    <main class="cart-page">
+        <section class="cart-section">
+            <div class="container">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1><i class="fas fa-shopping-cart"></i> Your Cart</h1>
+                    <p class="cart-status" id="cartStatus">Review your items</p>
+                </div>
+
+                <!-- Cart Items -->
+                <div id="cartItemsContainer" class="cart-items-container"></div>
+
+                <!-- Cart Summary -->
+                <div class="cart-summary" id="cartSummary" style="display: none;">
+                    <div class="summary-row"><span>Subtotal:</span><span id="cartSubtotal">₱0.00</span></div>
+                    <div class="summary-row"><span>Shipping:</span><span id="cartShipping">₱50.00</span></div>
+                    <hr>
+                    <div class="summary-row total"><span>Total:</span><span id="cartTotal">₱50.00</span></div>
+                    <div class="cart-actions">
+                        <button class="continue-shopping" onclick="window.location.href='product.html'">← Continue Shopping</button>
+                        <button class="checkout-btn" id="checkoutBtn" style="display: none;">
+                            <i class="fas fa-credit-card"></i> Place Order
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Empty Cart -->
+                <div class="empty-cart" id="emptyCartMsg" style="display: none;">
+                    <div class="empty-cart-content">
+                        <i class="fas fa-shopping-cart" style="font-size: 4rem; color: #ddd;"></i>
+                        <h3>Your cart is empty</h3>
+                        <p>Add some products to get started!</p>
+                        <a href="product.html" class="cta-btn">Shop Products</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- CHECKOUT MODAL -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-check-circle"></i> Complete Your Order</h2>
+                <span class="close-modal" id="closeCheckout">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="orderSummaryModal"></div>
+                <form id="checkoutForm">
+                    <div class="form-group">
+                        <input type="text" id="customerName" placeholder="Full Name *" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="customerEmail" placeholder="Email *" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="customerPhone" placeholder="Phone *" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="customerAddress" placeholder="Shipping Address *" rows="3" required></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary" id="cancelCheckout">Cancel</button>
+                <button type="submit" form="checkoutForm" class="cta-btn" id="sendOrderBtn">
+                    <i class="fas fa-paper-plane"></i> Send Order
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUCCESS MODAL -->
+    <div id="successModal" class="modal">
+        <div class="modal-content success-modal">
+            <div class="modal-header">
+                <i class="fas fa-check-circle" style="font-size: 3rem;"></i>
+                <h2>Order Confirmed!</h2>
+            </div>
+            <div class="modal-body">
+                <p> Thank you! Order sent successfully.</p>
+                <p>We'll contact you within 24 hours </p>
+                <div id="finalOrderDetails"></div>
+            </div>
+            <div class="modal-footer">
+                <a href="index.html" class="cta-btn" style="width: 100%;">Continue Shopping</a>
+            </div>
+        </div>
+    </div>
+
+   
+    <script>
+        emailjs.init("PuqA0BLWMYonwWuYl");
+
+        function initCartPage() {
+            renderCart();
+            setupEventListeners();
+        }
+
+        function renderCart() {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const container = document.getElementById('cartItemsContainer');
+            const summary = document.getElementById('cartSummary');
+            const emptyMsg = document.getElementById('emptyCartMsg');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            const status = document.getElementById('cartStatus');
+
+            if (cart.length === 0) {
+                container.innerHTML = '';
+                summary.style.display = 'none';
+                emptyMsg.style.display = 'block';
+                checkoutBtn.style.display = 'none';
+                status.textContent = 'Your cart is empty';
+                return;
+            }
+
+            let subtotal = 0;
+            let html = '';
+            
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+                html += `
+                    <div class="cart-item" data-index="${index}">
+                        <img src="${item.image}" alt="${item.name}" class="cart-item-image" onerror="this.src='https://via.placeholder.com/80x80?text=?'">
+                        <div class="cart-item-info">
+                            <h3>${item.name}</h3>
+                            <p class="cart-item-price">₱${item.price.toFixed(0)} each</p>
+                        </div>
+                        <div class="quantity-controls">
+                            <button class="qty-btn" data-action="decrement" data-index="${index}">-</button>
+                            <span class="qty-display">${item.quantity}</span>
+                            <button class="qty-btn" data-action="increment" data-index="${index}">+</button>
+                        </div>
+                        <div class="item-total">₱${itemTotal.toFixed(0)}</div>
+                        <button class="remove-btn" data-index="${index}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+            summary.style.display = 'block';
+            emptyMsg.style.display = 'none';
+            checkoutBtn.style.display = 'inline-block';
+            
+            document.getElementById('cartSubtotal').textContent = `₱${subtotal.toFixed(0)}`;
+            document.getElementById('cartTotal').textContent = `₱${(subtotal + 50).toFixed(0)}`;
+            status.textContent = `${cart.length} item${cart.length > 1 ? 's' : ''}`;
+        }
+
+        function setupEventListeners() {
+            
+            document.addEventListener('click', function(e) {
+                const btn = e.target.closest('button[data-action], .remove-btn, #checkoutBtn, #closeCheckout, #cancelCheckout');
+                if (!btn) return;
+
+                const action = btn.dataset.action;
+                const index = parseInt(btn.dataset.index);
+                const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+
+            
+                if (action === 'increment' && index >= 0 && cart[index]) {
+                    cart[index].quantity = Math.min(99, cart[index].quantity + 1);
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    renderCart();
+                    return;
+                }
+                
+                if (action === 'decrement' && index >= 0 && cart[index] && cart[index].quantity > 1) {
+                    cart[index].quantity -= 1;
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    renderCart();
+                    return;
+                }
+
+                // Remove item
+                if (btn.classList.contains('remove-btn')) {
+                    if (confirm('Remove this item?')) {
+                        cart.splice(index, 1);
+                        localStorage.setItem('cart', JSON.stringify(cart));
+                        renderCart();
+                    }
+                    return;
+                }
+
+                // Checkout
+                if (btn.id === 'checkoutBtn') {
+                    openCheckoutModal();
+                    return;
+                }
+
+                // Close modals
+                if (btn.id === 'closeCheckout' || btn.id === 'cancelCheckout') {
+                    document.getElementById('checkoutModal').style.display = 'none';
+                    return;
+                }
+            });
+        }
+
+        function openCheckoutModal() {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            document.getElementById('orderSummaryModal').innerHTML = `
+                <strong>${cart.length} item${cart.length > 1 ? 's' : ''}</strong><br>
+                Subtotal: ₱${subtotal.toFixed(0)}<br>
+                Shipping: ₱50<br>
+                <strong>Total: ₱${(subtotal + 50).toFixed(0)}</strong>
+            `;
+            document.getElementById('checkoutModal').style.display = 'flex';
+        }
+
+        // Form submission
+        document.addEventListener('submit', async function(e) {
+            if (e.target.id !== 'checkoutForm') return;
+            e.preventDefault();
+            
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            if (cart.length === 0) return alert('Cart is empty!');
+
+            const formData = {
+                name: document.getElementById('customerName').value,
+                email: document.getElementById('customerEmail').value,
+                phone: document.getElementById('customerPhone').value,
+                address: document.getElementById('customerAddress').value,
+                items: cart.map(item => `${item.name} x${item.quantity}`).join(', '),
+                total: document.getElementById('cartTotal').textContent
+            };
+
+            const sendBtn = document.getElementById('sendOrderBtn');
+            sendBtn.disabled = true;
+            sendBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+
+            try {
+                await emailjs.send('service_6iocvka', 'template_hztuo72', {
+                    to_email: 'lunessencebeauty@gmail.com',
+                    customer_name: formData.name,
+                    customer_email: formData.email,
+                    customer_phone: formData.phone,
+                    customer_address: formData.address,
+                    order_items: formData.items,
+                    total_amount: formData.total,
+                    order_id: 'LUN' + Date.now()
+                });
+
+                await emailjs.send('service_6iocvka', 'template_2h1a3ey', {
+                    to_name: formData.name,
+                    to_email: formData.email,
+                    order_id: 'LUN' + Date.now(),
+                    order_items: formData.items,
+                    total_amount: formData.total,
+                    business_phone: '+63 998 434 2854'
+                });
+
+                localStorage.removeItem('cart');
+                document.getElementById('finalOrderDetails').innerHTML = `
+                    Order ID: LUN${Date.now()}<br>
+                    Items: ${formData.items}<br>
+                    Total: ${formData.total}
+                `;
+                document.getElementById('checkoutModal').style.display = 'none';
+                document.getElementById('successModal').style.display = 'flex';
+                renderCart();
+
+            } catch (error) {
+                console.error('EmailJS Error:', error);
+                alert(' Failed to send order. Please try again.');
+            } finally {
+                sendBtn.disabled = false;
+                sendBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Order';
+            }
+        });
+
+        // Close modals on outside click
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        });
+
+        // START
+        document.addEventListener('DOMContentLoaded', initCartPage);
+    </script>
+</body>
+</html>
